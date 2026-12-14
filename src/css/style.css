@@ -97,13 +97,21 @@ header a:hover{
 
 /*footer*/
 footer{
-    display:flex;
-    justify-content:space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     margin: 3rem;
     text-align: center;
     align-items: center;
     
     
+}
+
+footer > div {
+    justify-self: start;
+}
+
+footer > a {
+    grid-column: 2;
 }
 
 /*___Page Gallery___*/
@@ -235,6 +243,19 @@ footer{
 /*responsive*/
 
 @media (max-width: 56rem) {
+    footer {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    footer > div {
+        justify-self: center;
+    }
+
+    footer > a {
+        grid-column: 1;
+    }
+
     main {
         grid-template-columns:minmax(0,1fr) ;
          grid-template-areas:
